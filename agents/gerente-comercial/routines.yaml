@@ -1,0 +1,17 @@
+routines:
+  - name: revision-diaria-oportunidades
+    description: Revisa oportunidades sin seguimiento en los últimos 7 días
+    schedule: "0 8 * * 1-5"
+    trigger: schedule
+    action: ejecutar-skill
+    skill: identificar-sin-seguimiento
+    autonomy: propose
+    notify: true
+
+  - name: alerta-oportunidad-fria
+    description: Alerta cuando una oportunidad supera 14 días sin actividad
+    trigger: schedule
+    schedule: "0 9 * * 1-5"
+    action: notificar
+    autonomy: propose
+    notify: true

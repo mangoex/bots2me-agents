@@ -1,0 +1,11 @@
+name: gerente-comercial
+version: 1.0.0
+status: draft
+toc_constraint: seguimiento-de-oportunidades
+tags:
+  - ventas
+  - proactivo
+  - seguimiento
+reusable: true
+last_updated: 2026-10-31
+owner: Bots2me

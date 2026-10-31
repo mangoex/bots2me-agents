@@ -1,0 +1,25 @@
+roles:
+  - name: ejecutivo-comercial
+    can_read:
+      - oportunidades_propias
+      - cuentas_asignadas
+    can_write:
+      - actividades_seguimiento
+    can_approve: []
+    autonomy_level: act_with_approval
+
+  - name: gerente-comercial
+    can_read:
+      - "*"
+    can_write:
+      - actividades_seguimiento
+      - notas_cuenta
+    can_approve:
+      - seguimientos_masivos
+    autonomy_level: act
+
+default_role: consulta
+escalation_required_for:
+  - modificacion_de_precios
+  - cierre_de_oportunidad
+  - acceso_fuera_de_cartera

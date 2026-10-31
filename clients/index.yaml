@@ -1,0 +1,7 @@
+clients:
+  - id: ejemplo-cliente
+    agents:
+      - name: gerente-comercial
+        installed_version: 1.0.0
+        last_update: 2026-10-31
+        status: active
