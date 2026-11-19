@@ -35,6 +35,8 @@ La arquitectura es híbrida: capa interna de análisis y diseño, y capa de entr
 | DOC-06 | Impacto, garantía, alcance y aprobación | [Abrir](https://docs.google.com/document/d/1EUh_zY52zmjo9EKHniOHr5Z0vCtP9be6Jmv8yElbGDI/edit) | Términos comerciales vigentes. La ficha del índice aún menciona «precio por beneficio»; el cobro vigente es setup más mensualidad. |
 | DOC-07 | Plantilla de Primer Contacto y Oferta Irresistible (Cold Outreach B2B) | [Abrir](https://docs.google.com/document/d/1ugn9Ho4YHIWTVpO9fbe-l6bG1ejvUWU26Kr2wWjNiIU/edit) | Borradores de primer contacto. No enviar sin aprobación de Miguel. |
 | DOC-08 | Calculadora de Horas, Costo, IPA y Retorno Bots2me v1.0 | [Abrir](https://docs.google.com/spreadsheets/d/1mYe5vb-fkqPSJZVp1yclRurjY_M2PPBkL0Ry3IX776Q/edit) | Hoja de cálculo ligada a DOC-02 que alimenta los números de DOC-05. |
+| DOC-09 | Contrato de Prestación de Servicios Bots2me v1.0 (plantilla) | [Abrir](https://docs.google.com/document/d/1xdqopIwp_zg3qc7auSavUcD_w8ang2YLGgy1ntbFVrc/edit) | Plantilla de contrato (persona física, setup más mensualidad). Requiere revisión de un abogado antes de usarse. |
+| DOC-10 | Convenio de Confidencialidad Bots2me v1.0 (plantilla) | [Abrir](https://docs.google.com/document/d/16KoAvpBFnjhQuNFVxPHvQmRkotz4mJoocS6LJ7xem1c/edit) | NDA recíproco, usable antes del diagnóstico de 30 minutos y del levantamiento AS-IS. Puede adjuntarse como Anexo D de DOC-09. Requiere revisión de un abogado antes de usarse. |
 
 El grafo de conocimiento de noviembre permanece en la carpeta como mapa histórico. La referencia operativa es el índice.
 
@@ -51,7 +53,7 @@ El grafo de conocimiento de noviembre permanece en la carpeta como mapa históri
 ## 4. Pendiente
 
 - Montos de setup y de la mensualidad, IVA, inicio de la cuota mensual, forma de pago y vigencia.
-- Contrato y NDA (siguientes documentos, aún no creados).
+- Revisión jurídica de DOC-09 y DOC-10; llenar datos de las partes, plazos, fuero y, en el contrato, el tope de responsabilidad antes de usarlos.
 - Unificar la marca BotsToMe a Bots2me en los documentos anteriores.
 - Corregir en el índice la descripción de DOC-06 que todavía dice «precio por beneficio».
 - Confirmar supuestos de la calculadora DOC-08 (ver la pestaña Instrucciones de esa hoja).
