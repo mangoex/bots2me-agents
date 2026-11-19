@@ -37,6 +37,7 @@ La arquitectura es híbrida: capa interna de análisis y diseño, y capa de entr
 | DOC-08 | Calculadora de Horas, Costo, IPA y Retorno Bots2me v1.0 | [Abrir](https://docs.google.com/spreadsheets/d/1mYe5vb-fkqPSJZVp1yclRurjY_M2PPBkL0Ry3IX776Q/edit) | Hoja de cálculo ligada a DOC-02 que alimenta los números de DOC-05. |
 | DOC-09 | Contrato de Prestación de Servicios Bots2me v1.0 (plantilla) | [Abrir](https://docs.google.com/document/d/1xdqopIwp_zg3qc7auSavUcD_w8ang2YLGgy1ntbFVrc/edit) | Plantilla de contrato (persona física, setup más mensualidad). Requiere revisión de un abogado antes de usarse. |
 | DOC-10 | Convenio de Confidencialidad Bots2me v1.0 (plantilla) | [Abrir](https://docs.google.com/document/d/16KoAvpBFnjhQuNFVxPHvQmRkotz4mJoocS6LJ7xem1c/edit) | NDA recíproco, usable antes del diagnóstico de 30 minutos y del levantamiento AS-IS. Puede adjuntarse como Anexo D de DOC-09. Requiere revisión de un abogado antes de usarse. |
+| DOC-11 | Manual del Implementador Bots2me v1.0 | [Abrir](https://docs.google.com/document/d/1Heek3NH0wbHkJUTN1O8ZfjlkQgDlalwqCNQXzSZtACE/edit) | Flujo del consultor en 10 pasos, con diagrama, documento, entregable y aprobación humana por paso. |
 
 El grafo de conocimiento de noviembre permanece en la carpeta como mapa histórico. La referencia operativa es el índice.
 
@@ -57,6 +58,7 @@ El grafo de conocimiento de noviembre permanece en la carpeta como mapa históri
 - Unificar la marca BotsToMe a Bots2me en los documentos anteriores.
 - Corregir en el índice la descripción de DOC-06 que todavía dice «precio por beneficio».
 - Confirmar supuestos de la calculadora DOC-08 (ver la pestaña Instrucciones de esa hoja).
+- Piezas del manual DOC-11: tablero de horas ahorradas y bitácora de aprobaciones.
 
 ---
 
