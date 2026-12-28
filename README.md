@@ -28,7 +28,7 @@ Arnés de agentes (GrokBot | DuskBot | OpenBot | cualquier otro)
 ## Agentes en la biblioteca
 
 - `agents/gerente-comercial/` — Ejemplo completo bajo el estándar base
-- `agents/consultor-kizukai/` — Modelo híbrido (`core.md` + `metodologia-kasuga.md`, `checklist-5s.md`, `diagnostico-4tests.md`)
+- `agents/consultor-kizukai/` — Modelo híbrido (`core.md` + `metodologia-kasuga.md`, `mentor-6-pasos.md`, `checklist-5s.md`, `evaluador-reportes.md`, `diagnostico-4tests.md`)
 - `agents/creador-videos/` — Modelo híbrido (`core.md` + `rea-video.md`, `pipeline-guion-audio.md`, `remotion-hyperframes.md`)
 
 **Bots2me**  
