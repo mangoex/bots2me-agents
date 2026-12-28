@@ -26,9 +26,22 @@ bots2me-agents/
 │   │   ├── tests.yaml
 │   │   ├── CHANGELOG.md
 │   │   └── metadata.yaml
+│   ├── consultor-kizukai/               # Agente híbrido (Executor core + GitHub skills)
+│   │   ├── core.md
+│   │   ├── metodologia-kasuga.md
+│   │   ├── checklist-5s.md
+│   │   └── diagnostico-4tests.md
+│   ├── creador-videos/                  # Agente híbrido (Executor core + GitHub skills)
+│   │   ├── core.md
+│   │   ├── rea-video.md
+│   │   ├── pipeline-guion-audio.md
+│   │   └── remotion-hyperframes.md
 │   ├── gerente-operaciones/
 │   ├── administrador-contable/
 │   └── director-general/
+├── shared/                              # Conocimiento transversal (lazy-loading vía github.get_file)
+│   ├── rules-base.md
+│   └── output-formats.md
 ├── skills-shared/                       # Skills reutilizables entre agentes
 │   ├── consultar-metrica.md
 │   └── escalar-con-contexto.md
@@ -43,7 +56,8 @@ bots2me-agents/
 
 ### Reglas del repositorio
 - Solo contiene lógica reutilizable y no confidencial.
-- Cada agente sigue el Estándar Bots2me.
+- Cada agente sigue el Estándar Bots2me y/o el patrón híbrido (`core.md` + Skills `.md` bajo demanda).
+- En runtime, el Executor consulta este repositorio en **solo lectura** vía `github.get_file`.
 - `clients/index.yaml` solo registra: nombre del cliente, agentes instalados, versión actual y fecha. Nunca credenciales ni datos.
 - Las configuraciones específicas de cada cliente viven en repositorios privados separados o en su cuenta de GrokBot (overrides).
 
@@ -152,7 +166,26 @@ Puede ser un agente ligero dentro de la cuenta del cliente o un proceso central 
 
 ---
 
-## 5. Beneficios de esta estructura
+## 5. Patrón híbrido: Executor `core.md` vs. GitHub lazy-loading (`github.get_file`)
+
+Para **Bots2me University** y el **Mercado de Bots**, los agentes con conocimiento extenso operan en dos capas:
+
+| Capa | Ubicación | Qué contiene | Frecuencia de actualización | Acceso en runtime |
+| :--- | :--- | :--- | :--- | :--- |
+| **Executor (`core.md`)** | Runtime del agente (copia maestra en `agents/<agente>/core.md`) | Identidad, herramientas autorizadas, aislamiento de conectores, validaciones críticas y tabla de rutas de lazy-loading | Baja (solo cuando cambian reglas críticas, herramientas o versiones base) | Siempre cargado en memoria (baja latencia) |
+| **GitHub (`*.md`)** | `mangoex/bots2me-agents` (`shared/` y `agents/<agente>/`) | Metodologías, rúbricas, checklists, pipelines, plantillas y formatos extensos | Alta (mejoras continuas sin redesplegar el Executor) | **Solo lectura** bajo demanda vía `github.get_file` |
+
+### Flujo de actualización en modelo híbrido
+1. **Cambios en conocimiento extenso (`shared/*.md` o skills `.md`):**
+   - Se actualizan mediante PR y revisión en `main`.
+   - Quedan disponibles de inmediato en la siguiente llamada `github.get_file` (solo lectura), sin reiniciar ni tocar el `core.md` del Executor.
+2. **Cambios en `core.md` (herramientas, aislamiento, validaciones críticas o versiones base):**
+   - Se actualizan primero en `agents/<agente>/core.md` dentro de GitHub.
+   - Requieren revisión, aprobación humana y sincronización controlada hacia el Executor.
+
+---
+
+## 6. Beneficios de esta estructura
 
 - Control total sobre la propiedad intelectual.
 - Portabilidad (la lógica no depende de GrokBot).
