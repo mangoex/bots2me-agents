@@ -1,15 +1,15 @@
 # Estándar Bots2me para Descripción de Agentes
 **Versión:** 1.0  
 **Fecha:** 31 de octubre de 2026  
-**Propósito:** Definir un formato portable, versionable y reutilizable para describir cualquier agente empresarial, independiente del motor de ejecución (GrokBot u otro).
+**Propósito:** Definir un formato portable, versionable y reutilizable para describir cualquier agente empresarial, independiente del arnés de agentes (**GrokBot**, **DuskBot**, **OpenBot** o cualquier otro).
 
-Este estándar es el activo central de la biblioteca maestra. Permite diseñar, versionar, distribuir, actualizar, auditar y eventualmente migrar agentes sin perder la lógica operativa.
+Este estándar es el activo central de la biblioteca maestra. Permite diseñar, versionar, distribuir, actualizar, auditar y cambiar de arnés sin perder la lógica operativa ni reconfigurar conectores.
 
 ---
 
 ## 1. Principios del estándar
 
-1. **Independiente del proveedor**: La lógica vive en archivos de texto/YAML. El motor (GrokBot) es solo el ejecutor.
+1. **Independiente del arnés (desacoplado vía Executor)**: La lógica y las habilidades crecientes viven en archivos de texto/YAML en GitHub. El arnés (GrokBot, DuskBot, OpenBot u otro) solo recibe **un único conector: Executor**, donde se configuran una sola vez todas las integraciones de aplicaciones y la habilidad general (`core.md`).
 2. **Reutilizable por defecto**: Todo lo que no contenga datos confidenciales de un cliente puede subir a la biblioteca maestra.
 3. **Anclado a TOC**: Cada agente declara qué restricción ataca o apoya.
 4. **Versionado explícito**: Toda mejora tiene versión y CHANGELOG.
@@ -252,9 +252,9 @@ Un agente solo se considera “estable” y reutilizable cuando cumple:
 ## 7. Flujo de uso recomendado
 
 1. Diseñar el agente siguiendo este estándar en GitHub (repo privado maestro).
-2. Publicar plantilla en GrokBot a partir de los archivos.
-3. El cliente incorpora la plantilla en su cuenta.
-4. Se aplican overrides y credenciales solo en el entorno del cliente.
+2. Configurar los conectores de aplicaciones **una sola vez** y la habilidad general (`core.md`) en **Executor**.
+3. Dar acceso al arnés de agentes (**GrokBot**, **DuskBot**, **OpenBot** u otro) únicamente al conector de **Executor**.
+4. Se aplican overrides y credenciales solo en el entorno del cliente / Executor.
 5. Un bot de actualización compara la versión instalada vs. la maestra y propone cambios.
 6. Se aplican solo las actualizaciones autorizadas y se ejecutan las pruebas.
 

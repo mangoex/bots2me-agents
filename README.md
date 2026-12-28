@@ -7,10 +7,23 @@ Biblioteca maestra de agentes empresariales y Skills (`.md`) para **Bots2me Univ
 - Marco de consultoría (diagnóstico a propuesta): [consultoria/MARCO.md](consultoria/MARCO.md)
 - Reglas y formatos compartidos (lazy-loading): `shared/` ([rules-base.md](shared/rules-base.md), [output-formats.md](shared/output-formats.md))
 
-## Arquitectura híbrida (Executor + GitHub)
+## Arquitectura desacoplada (Arnés → Executor → GitHub)
 
-1. **Executor (Runtime — baja latencia):** Mantiene el `core.md` de cada agente (identidad, herramientas autorizadas, aislamiento de conectores y validaciones críticas).
-2. **GitHub (`mangoex/bots2me-agents` — solo lectura):** Almacena el conocimiento extenso, rúbricas, checklists y plantillas bajo demanda, leídas en runtime vía `github.get_file`.
+El objetivo de esta arquitectura es **romper la integración directa entre cualquier arnés de agentes y las aplicaciones externas**:
+
+```text
+Arnés de agentes (GrokBot | DuskBot | OpenBot | cualquier otro)
+        │
+        └── 1 solo conector: Executor
+                ├── Todos los conectores de aplicaciones (configurados una sola vez)
+                ├── Habilidad general + habilidades estáticas/fijas (`core.md`)
+                └── Solo lectura → GitHub (`mangoex/bots2me-agents`)
+                        └── Habilidades crecientes (`shared/` + `agents/<agente>/*.md`)
+```
+
+1. **Arnés de agentes (intercambiable):** GrokBot, DuskBot, OpenBot o cualquier otro solo recibe **un único enlace: Executor**. Si mañana se cambia de arnés, hereda todas las conexiones del agente sin reintegrar aplicaciones.
+2. **Executor (capa única de conectores + `core.md`):** Concentra las integraciones de aplicaciones (configuradas una sola vez) y la habilidad general/estática de cada agente (identidad, herramientas autorizadas, aislamiento de conectores, reglas críticas y la referencia a GitHub).
+3. **GitHub (`mangoex/bots2me-agents` — solo lectura):** Almacena todas las habilidades crecientes, rúbricas, checklists y plantillas bajo demanda, leídas vía `github.get_file`, evitando entrar a Executor para configurar cada nueva habilidad.
 
 ## Agentes en la biblioteca
 

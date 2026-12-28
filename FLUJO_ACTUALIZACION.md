@@ -59,7 +59,7 @@ bots2me-agents/
 - Cada agente sigue el Estándar Bots2me y/o el patrón híbrido (`core.md` + Skills `.md` bajo demanda).
 - En runtime, el Executor consulta este repositorio en **solo lectura** vía `github.get_file`.
 - `clients/index.yaml` solo registra: nombre del cliente, agentes instalados, versión actual y fecha. Nunca credenciales ni datos.
-- Las configuraciones específicas de cada cliente viven en repositorios privados separados o en su cuenta de GrokBot (overrides).
+- Las configuraciones y conectores de aplicaciones se centralizan **una sola vez en Executor**; el arnés (GrokBot, DuskBot, OpenBot u otro) solo se enlaza a Executor. Los overrides específicos de cada cliente viven fuera de este repositorio maestro.
 
 ### Ejemplo de `clients/index.yaml`
 ```yaml
@@ -145,10 +145,10 @@ Puede ser un agente ligero dentro de la cuenta del cliente o un proceso central 
 
 ## 3. Distribución inicial (primera instalación)
 
-1. Se diseña o mejora el agente en el repositorio maestro.
-2. Se publica como plantilla en GrokBot (enlace).
-3. El cliente incorpora la plantilla en su propia cuenta.
-4. Se aplican overrides y credenciales solo en el entorno del cliente.
+1. Se diseña o mejora el agente en el repositorio maestro (`mangoex/bots2me-agents`).
+2. Se configuran **una sola vez** los conectores de aplicaciones y la habilidad general/fija (`core.md`) en **Executor**.
+3. Se enlaza el arnés del cliente (**GrokBot**, **DuskBot**, **OpenBot** u otro) usando **un único conector: Executor**.
+4. Se aplican overrides y credenciales solo en Executor / entorno del cliente (nunca en este repositorio).
 5. Se registra la versión instalada en `clients/index.yaml`.
 6. Se configura la rutina de verificación de actualizaciones.
 
@@ -156,39 +156,43 @@ Puede ser un agente ligero dentro de la cuenta del cliente o un proceso central 
 
 ## 4. Qué queda en cada lado
 
-| Elemento                        | Dónde vive              | Quién es dueño |
-|---------------------------------|-------------------------|---------------|
-| Lógica, skills, instrucciones   | Repo maestro GitHub     | Bots2me       |
-| Plantilla publicada             | GrokBot                 | Bots2me       |
-| Copia instalada + memoria       | Cuenta del cliente      | Cliente       |
-| Credenciales y overrides        | Entorno del cliente     | Cliente       |
-| Índice de versiones             | Repo maestro (sin datos)| Bots2me       |
+| Elemento                                  | Dónde vive                          | Quién es dueño |
+|-------------------------------------------|-------------------------------------|---------------|
+| Lógica y habilidades crecientes (`*.md`)  | Repo maestro GitHub                 | Bots2me       |
+| Conectores de aplicaciones (config. única)| Executor                            | Bots2me / Cliente |
+| Habilidad general + fijas (`core.md`)     | Executor (copia maestra en GitHub)  | Bots2me       |
+| Arnés de agentes (1 solo enlace: Executor)| GrokBot / DuskBot / OpenBot / otro  | Cliente       |
+| Credenciales y overrides                  | Executor / entorno del cliente      | Cliente       |
+| Índice de versiones                       | Repo maestro (sin datos)            | Bots2me       |
 
 ---
 
 ## 5. Patrón híbrido: Executor `core.md` vs. GitHub lazy-loading (`github.get_file`)
 
-Para **Bots2me University** y el **Mercado de Bots**, los agentes con conocimiento extenso operan en dos capas:
+El propósito de separar **Executor** y **GitHub** es doble: **desacoplar al agente del arnés** (un solo conector hacia Executor) y **escalar habilidades sin reconfigurar Executor cada vez que crece el catálogo**.
 
 | Capa | Ubicación | Qué contiene | Frecuencia de actualización | Acceso en runtime |
 | :--- | :--- | :--- | :--- | :--- |
-| **Executor (`core.md`)** | Runtime del agente (copia maestra en `agents/<agente>/core.md`) | Identidad, herramientas autorizadas, aislamiento de conectores, validaciones críticas y tabla de rutas de lazy-loading | Baja (solo cuando cambian reglas críticas, herramientas o versiones base) | Siempre cargado en memoria (baja latencia) |
-| **GitHub (`*.md`)** | `mangoex/bots2me-agents` (`shared/` y `agents/<agente>/`) | Metodologías, rúbricas, checklists, pipelines, plantillas y formatos extensos | Alta (mejoras continuas sin redesplegar el Executor) | **Solo lectura** bajo demanda vía `github.get_file` |
+| **Arnés de agentes** | GrokBot / DuskBot / OpenBot / otro | Solo **un conector: Executor** (sin integraciones directas a apps) | Solo al cambiar de arnés | Enlaza al Executor |
+| **Executor (`core.md` + conectores)** | Executor (copia maestra en `agents/<agente>/core.md`) | Conectores únicos de aplicaciones, habilidad general, habilidades estáticas/fijas, aislamiento de conectores, validaciones críticas y puntero a GitHub | Baja (solo cuando cambian integraciones, reglas críticas o versiones base) | Siempre cargado (baja latencia) |
+| **GitHub (`*.md`)** | `mangoex/bots2me-agents` (`shared/` y `agents/<agente>/`) | Todas las habilidades crecientes: metodologías, rúbricas, checklists, pipelines, plantillas y formatos extensos | Alta (crecimiento continuo sin entrar a Executor) | **Solo lectura** bajo demanda vía `github.get_file` |
 
 ### Flujo de actualización en modelo híbrido
-1. **Cambios en conocimiento extenso (`shared/*.md` o skills `.md`):**
+1. **Cambios en habilidades crecientes (`shared/*.md` o skills `.md`):**
    - Se actualizan mediante PR y revisión en `main`.
-   - Quedan disponibles de inmediato en la siguiente llamada `github.get_file` (solo lectura), sin reiniciar ni tocar el `core.md` del Executor.
-2. **Cambios en `core.md` (herramientas, aislamiento, validaciones críticas o versiones base):**
+   - Quedan disponibles de inmediato en la siguiente llamada `github.get_file` (solo lectura), sin entrar a Executor ni tocar `core.md`.
+2. **Cambios en `core.md` (conectores, habilidades fijas, aislamiento o versiones base):**
    - Se actualizan primero en `agents/<agente>/core.md` dentro de GitHub.
-   - Requieren revisión, aprobación humana y sincronización controlada hacia el Executor.
+   - Requieren revisión, aprobación humana y sincronización controlada hacia Executor.
 
 ---
 
 ## 6. Beneficios de esta estructura
 
 - Control total sobre la propiedad intelectual.
-- Portabilidad (la lógica no depende de GrokBot).
+- Portabilidad real (cambiar de GrokBot a DuskBot, OpenBot u otro arnés solo requiere conectarlo a Executor).
+- Conectores configurados una sola vez en Executor (cero duplicación entre arneses).
+- Escalabilidad de habilidades en GitHub sin reconfigurar Executor por cada nueva skill.
 - Actualizaciones controladas y auditables.
 - Reutilización de mejoras entre clientes.
 - Bajo costo operativo (no se construye plataforma propia).
