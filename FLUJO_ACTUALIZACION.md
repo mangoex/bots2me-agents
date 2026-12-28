@@ -29,7 +29,9 @@ bots2me-agents/
 │   ├── consultor-kizukai/               # Agente híbrido (Executor core + GitHub skills)
 │   │   ├── core.md
 │   │   ├── metodologia-kasuga.md
+│   │   ├── mentor-6-pasos.md
 │   │   ├── checklist-5s.md
+│   │   ├── evaluador-reportes.md
 │   │   └── diagnostico-4tests.md
 │   ├── creador-videos/                  # Agente híbrido (Executor core + GitHub skills)
 │   │   ├── core.md

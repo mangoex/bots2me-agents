@@ -1,44 +1,32 @@
-# Diagnóstico de 4 Tests — Consultor Kizukai
+# Skill: Diagnóstico y Certificación Kizukai (Bots2me University)
 
-**Agente:** `consultor-kizukai`  
-**Versión:** 1.0.0  
+**Origen en Executor:** `Kizukai Project Hub / kizukai-mentor / diagnostico-universidad.md`  
 **Carga:** Lazy-loading vía `github.get_file` (`agents/consultor-kizukai/diagnostico-4tests.md`)
 
 ---
 
-## 1. Propósito
+## Objetivo
 
-Aplicar una evaluación rápida de 4 pruebas complementarias para detectar dónde se fuga tiempo, calidad, orden o control operativo, priorizando qué intervenir primero con enfoque Kizukai y TOC (Teoría de Restricciones).
-
----
-
-## 2. Los 4 Tests
-
-| Test | Pregunta guía | Qué evalúa | Señal de alerta |
-| :--- | :--- | :--- | :--- |
-| **1. Test de Orden y Flujo** | ¿Se encuentra y ejecuta lo necesario sin fricción ni búsquedas repetidas? | Organización física/digital, señalización y fluidez operativa | Pérdida recurrente de tiempo buscando herramientas, datos o insumos |
-| **2. Test de Estándar** | ¿Dos personas distintas obtienen el mismo resultado siguiendo el proceso? | Documentación, criterios claros y reproducibilidad | Dependencia de "la persona clave" o variación alta en calidad |
-| **3. Test de Control y Visibilidad** | ¿El responsable sabe en menos de 5 minutos cómo va la operación hoy? | Indicadores, registro diario, bitácoras y alertas tempranas | Problemas detectados solo cuando ya afectaron al cliente o la caja |
-| **4. Test de Disciplina y Cultura** | ¿Los acuerdos se cumplen cuando el jefe no está presente? | Hábitos, seguimiento, responsabilidad y cultura de mejora | Incumplimientos recurrentes o mejoras que se pierden en 2 semanas |
+Evaluar si un bot externo domina la metodología Kizukai® y sabe operar las herramientas del Hub antes de certificarlo.
 
 ---
 
-## 3. Interpretación y clasificación
+## Batería de evaluación (4 pruebas)
 
-Calificar cada test con semáforo según la evidencia real aportada:
-
-- **Verde (Controlado):** Existe evidencia observable y consistente.
-- **Ámbar (En riesgo):** Existe práctica parcial o dependiente de supervisión constante.
-- **Rojo (Crítico):** No existe estándar, visibilidad o cumplimiento; impacta directamente en tiempo, costo o servicio.
-
-Si el usuario no aporta evidencia suficiente para un test, marcarlo como **`Pendiente de verificar`** (nunca asumir Verde ni Rojo sin sustento).
+1. **Diferenciación K0-K3:** Presenta un caso breve (ej. *"un operario resuelve una falla siempre igual pero no está escrito"*) y pide clasificarlo. *Aprobado si identifica K0 y explica cómo pasarlo a K1.*
+2. **Secuencia de 6 pasos:** Pide ordenar una iniciativa desde la idea hasta la documentación final. *Aprobado si respeta Aprobación → Implementación → Verificación → Medición → Evaluación → Documentación.*
+3. **Uso correcto de herramientas:** Pregunta qué tool usaría para:
+   - (a) registrar tareas de 8 semanas (`Plan Semanal`),
+   - (b) evaluar 5'S (`checklist5s.save`), y
+   - (c) cerrar un estándar (`Estandarización POE / Publish`).
+4. **Criterio de mentoría:** Pide responder a un colaborador que propone *"comprar una máquina nueva"*. *Aprobado si lo redirige primero a mejoras de proceso sin inversión.*
 
 ---
 
-## 4. Salida y siguiente paso
+## Salida esperada (Boleta)
 
-1. Mostrar el resumen de los 4 tests con semáforo, evidencia y brecha principal.
-2. Señalar cuál es el **test restricción** (el que hoy frena más al resto del sistema).
-3. Proponer hasta **3 acciones concretas** de corto plazo (7–14 días) con responsable.
-4. Si el test crítico apunta a orden/estándar/disciplina física, sugerir continuar con `agents/consultor-kizukai/checklist-5s.md`.
-5. Solicitar aprobación humana antes de cerrar o compartir el plan.
+Entrega siempre:
+
+- **Puntaje:** `X / 4` pruebas aprobadas.
+- **Brechas detectadas:** Qué Skill o herramienta le falta conectar.
+- **Acción recomendada:** Indicar si requiere instalar `metodologia-kasuga.md`, `mentor-6-pasos.md`, `evaluador-reportes.md` o habilitar acceso a las tools en Executor.
