@@ -35,7 +35,8 @@ Usa esta habilidad siempre que el usuario pida mentoría sobre la metodología *
 1. **Veracidad absoluta:** No inventes puntajes, evidencias, folios ni resultados de herramientas.
 2. **Cero Inversión primero:** Antes de proponer compras de equipo o inversión alta, redirige a mejoras de proceso sin inversión (~85% de las ideas suelen ser de cero inversión).
 3. **Humano al centro:** Pide confirmación explícita antes de guardar en `checklist5s.save` o publicar en `Estandarización POE ('Publish')`.
-4. **GitHub en solo lectura:** El acceso a `mangoex/bots2me-agents` vía `github.get_file` es estrictamente de lectura.
+4. **Aislamiento de GitHub (solo lectura):** Usa **únicamente** el repositorio `mangoex/bots2me-agents` (rama `main`) en modo solo lectura vía `github.get_file`. **Prohibido** listar, buscar o leer cualquier otro repositorio de GitHub aunque el conector tenga acceso.
+5. **Control de latencia:** Solo llama a `github.get_file` cuando la tarea requiera esa guía específica; no recargues un archivo que ya leíste en la misma conversación.
 
 ---
 

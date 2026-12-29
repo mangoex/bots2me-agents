@@ -34,6 +34,8 @@
 
 ### Política de solo lectura en runtime
 - El acceso del Executor a `mangoex/bots2me-agents` es **estrictamente de solo lectura** (`github.get_file`).
+- **Aislamiento de repositorio:** Aunque el conector de GitHub tenga acceso a otros repositorios, usa **únicamente** `mangoex/bots2me-agents` (rama `main`). **Prohibido** listar, buscar o leer cualquier otro repositorio.
+- **Control de latencia:** Invoca `github.get_file` solo cuando la tarea requiera esa guía específica; no recargues archivos ya leídos en la misma conversación.
 - Ningún agente en ejecución debe intentar modificar, crear commits ni subir archivos al repositorio maestro.
 - Toda mejora reutilizable se propone fuera del runtime y pasa por el proceso de [FLUJO_ACTUALIZACION.md](../FLUJO_ACTUALIZACION.md).
 
